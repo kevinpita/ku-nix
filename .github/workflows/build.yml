@@ -30,11 +30,11 @@ jobs:
           name: kevinpita
           authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
 
-      - name: Build kli
-        run: nix build .#kli --print-build-logs
+      - name: Build ku
+        run: nix build .#ku --print-build-logs
 
-      - name: Check kli version
-        run: ./result/bin/kli --version
+      - name: Check ku version
+        run: ./result/bin/ku --version
 
       - name: Verify package contents
-        run: test -f ./result/bin/kli
+        run: test -f ./result/bin/ku

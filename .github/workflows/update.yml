@@ -41,7 +41,7 @@ jobs:
           if [ -n "${{ github.event.inputs.version }}" ]; then
             LATEST_VERSION="${{ github.event.inputs.version }}"
           else
-            LATEST_VERSION=$(gh api repos/bjarneo/kli/releases/latest --jq '.tag_name' | sed 's/^v//' || echo "")
+            LATEST_VERSION=$(gh api repos/bjarneo/ku/releases/latest --jq '.tag_name' | sed 's/^v//' || echo "")
           fi
 
           if [ -z "$LATEST_VERSION" ]; then
@@ -78,7 +78,7 @@ jobs:
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -m "chore: update kli to version $NEW_VERSION"
+          git commit -m "chore: update ku to version $NEW_VERSION"
           git pull --rebase origin main
           git push origin HEAD:main
           echo "pushed=true" >> "$GITHUB_OUTPUT"
