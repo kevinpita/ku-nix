@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "ku";
-  version = "0.14.0";
+  version = "0.15.0";
 
   src = fetchFromGitHub {
     owner = "bjarneo";
     repo = "ku";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BQf+G0njcRlzvAJiyVfbuyTXAYgmbDlH7+3/lnP/eMA=";
+    hash = "sha256-3+LxLV+fG45KolsrweioZdfJoWzxoPKibQMvBWfIiUM=";
   };
 
-  vendorHash = "sha256-x7O2/uKnIIFDr8WK0ej3FJiIGxN5Fq5Czqrv4OJ5A44=";
+  vendorHash = "sha256-2cbUux6kwXpCO8k6n2RZdDkOQLEgI4XNzYJJS7gK4As=";
 
   ldflags = [
     "-s"
